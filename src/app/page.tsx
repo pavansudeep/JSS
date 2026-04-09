@@ -1,65 +1,83 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Users, Shield, TrendingUp } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex flex-col items-center">
+      {/* Hero Section */}
+      <section className="w-full py-24 flex flex-col items-center text-center space-y-8 relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-indigo-500/20 blur-[120px] rounded-full z-[-1]" />
+        
+        <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight max-w-4xl">
+          Get referred by <span className="text-gradient">verified employees</span> at top companies.
+        </h1>
+        <p className="text-xl text-slate-400 max-w-2xl">
+          ReferBridge matches high-quality candidates with verified employees through a trusted, privacy-first referral marketplace.
+        </p>
+        
+        <div className="flex items-center gap-6 pt-4">
+          <Link href="/candidate/login" className="glass-card bg-indigo-600/90 hover:bg-indigo-500 text-white px-8 py-4 rounded-full font-semibold transition-all flex items-center gap-2">
+            I'm a Job Seeker <ArrowRight size={18} />
+          </Link>
+          <Link href="/employee/login" className="glass-card hover:bg-slate-800 text-slate-200 px-8 py-4 rounded-full font-semibold transition-all flex items-center gap-2">
+            I'm an Employee <Users size={18} />
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Features Grid */}
+      <section className="w-full py-20">
+        <h2 className="text-3xl font-bold text-center mb-12">Why ReferBridge?</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="glass-card p-8 flex flex-col items-center text-center space-y-4">
+            <div className="p-4 bg-indigo-500/20 rounded-2xl text-indigo-400">
+              <Shield size={32} />
+            </div>
+            <h3 className="text-xl font-semibold">Privacy First</h3>
+            <p className="text-slate-400">Employees remain anonymous until a referral request is accepted. Focus on quality, not spam.</p>
+          </div>
+          
+          <div className="glass-card p-8 flex flex-col items-center text-center space-y-4">
+            <div className="p-4 bg-purple-500/20 rounded-2xl text-purple-400">
+              <Users size={32} />
+            </div>
+            <h3 className="text-xl font-semibold">Smart Matching</h3>
+            <p className="text-slate-400">Our AI matching engine pairs candidates with the most relevant referrers based on skills and experience.</p>
+          </div>
+
+          <div className="glass-card p-8 flex flex-col items-center text-center space-y-4">
+            <div className="p-4 bg-pink-500/20 rounded-2xl text-pink-400">
+              <TrendingUp size={32} />
+            </div>
+            <h3 className="text-xl font-semibold">Higher Conversion</h3>
+            <p className="text-slate-400">Referred candidates have a 10x higher chance of being hired. Build a trusted referral ecosystem.</p>
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* How it works */}
+      <section className="w-full py-20 border-t border-slate-800">
+        <div className="max-w-4xl mx-auto space-y-12">
+          <h2 className="text-3xl font-bold text-center">How it works</h2>
+          
+          <div className="flex flex-col space-y-8">
+            {[ 
+              "Create a detailed profile highlighting your skills and experience",
+              "Our AI connects you with verified employees at your target companies",
+              "Send a personalized referral request without spamming",
+              "Once accepted, track your referral status all the way to hiring"
+            ].map((step, i) => (
+              <div key={i} className="flex items-center gap-6 glass p-6 rounded-2xl">
+                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold text-xl">
+                  {i + 1}
+                </div>
+                <p className="text-lg text-slate-300">{step}</p>
+                <CheckCircle2 className="ml-auto text-emerald-500 opacity-50" size={24} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
